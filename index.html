@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pharma Tycsa - PDF to Excel Premium</title>
+    <meta name="description" content="Herramienta premium de conversión de reportes de inventario PDF a Excel con tecnología de extracción inteligente.">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- PDF.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <!-- ExcelJS for formatted Excel -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js"></script>
+    <!-- FileSaver for handling the download -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+</head>
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <main class="app-container">
+        <header class="app-header">
+            <div class="logo-wrapper">
+                <img src="descarga.png" alt="Pharma Tycsa Logo" id="app-logo">
+            </div>
+            <div class="title-group">
+                <h1>Conversor Premium</h1>
+                <p>Valuación de Inventario (PDF a Excel)</p>
+            </div>
+        </header>
+
+        <section class="drop-zone-section">
+            <div id="drop-zone" class="drop-zone">
+                <div class="drop-zone-content">
+                    <div class="icon-cloud">
+                        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                    </div>
+                    <h2>Arrastra tu PDF aquí</h2>
+                    <p>O haz clic para seleccionar archivos</p>
+                    <input type="file" id="file-input" accept="application/pdf" hidden>
+                </div>
+            </div>
+        </section>
+
+        <section id="processing-section" class="processing-section hidden">
+            <div class="glass-card">
+                <div class="status-header">
+                    <h3 id="status-text">Procesando archivo...</h3>
+                    <span id="progress-percentage">0%</span>
+                </div>
+                <div class="progress-bar-container">
+                    <div id="progress-bar" class="progress-bar"></div>
+                </div>
+                <div id="file-info" class="file-info">
+                    <span id="file-name">archivo.pdf</span>
+                    <span id="page-count">0 páginas</span>
+                </div>
+                <div id="debug-log" class="debug-log">
+                    <!-- Logs will appear here -->
+                </div>
+            </div>
+        </section>
+
+        <section id="result-section" class="result-section hidden">
+            <div class="glass-card result-card">
+                <div class="result-header">
+                    <h3>Vista Previa de Datos</h3>
+                    <div class="action-group">
+                        <button id="download-btn" class="btn btn-primary">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                            Descargar Excel
+                        </button>
+                        <button id="reset-btn" class="btn btn-secondary">Nueva Carga</button>
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table id="preview-table">
+                        <thead>
+                            <tr>
+                                <th>Cod. Almacén</th>
+                                <th>Nombre Almacen</th>
+                                <th>Producto</th>
+                                <th>Clave</th>
+                                <th>Lote</th>
+                                <th>Fecha Caducidad</th>
+                                <th>Cantidad</th>
+                                <th>Pág.</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Rows will be injected here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <footer class="app-footer">
+            <p>&copy; 2026 Pharma Tycsa, S.A. de C.V. | Herramienta de Inteligencia Logística</p>
+        </footer>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
